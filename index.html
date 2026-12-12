@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b52">
+  <title>Vanzz Tzyy</title>
+  <meta name="description" content="Vanzz Tzyy - katalog config Free Fire.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">P</span><span><b>VANZZ TZYY</b><small>Download Center</small></span></a>
+    <button id="ownerOpen" class="owner-btn"> <span>♙</span> Owner</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">WELCOME TO PIYO CONFIG</span>
+        <h1>Temukan config<br><em>favoritmu.</em></h1>
+        <p>Koleksi config Free Fire MAX dan Free Fire dalam nuansa lavender & sakura.</p>
+        <label class="search"><span>⌕</span><input id="searchInput" placeholder="Cari config atau aplikasi..." autocomplete="off"></label>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div><div class="hero-mark">P</div></div>
+    </section>
+
+    <section class="catalog">
+      <div class="section-heading"><div><span class="eyebrow">JELAJAHI KOLEKSI</span><h2>Katalog download</h2></div><span id="resultCount" class="muted"></span></div>
+      <nav class="tabs" aria-label="Kategori">
+        <button class="tab active" data-category="popular">🔥 Terpopuler</button>
+        <button class="tab" data-category="ffmax">⚡ FF MAX</button>
+        <button class="tab" data-category="ff">🎮 FF Biasa</button>
+        <button class="tab" data-category="all">Semua</button>
+      </nav>
+      <div id="status" class="status">Memuat koleksi...</div>
+      <div id="products" class="products"></div>
+      <div id="empty" class="empty hidden"><div>📦</div><b>Belum ada konten</b><p>Konten yang diunggah owner akan muncul di sini.</p></div>
+    </section>
+  </main>
+
+  <footer><b>VANZZ TZYY</b><span>Gunakan file dan tautan dengan bijak. Pastikan konten yang dibagikan aman dan legal.</span></footer>
+
+  <div id="ownerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="close" id="closeModal" aria-label="Tutup">×</button>
+      <div id="loginView">
+        <span class="eyebrow">AREA KHUSUS PEMILIK</span><h2 id="modalTitle">Login owner</h2>
+        <p class="muted">Masuk untuk mengelola foto, link, dan kategori konten.</p>
+        <form id="loginForm">
+          <label>Email owner<input id="email" type="email" required placeholder="email@example.com"></label>
+          <label>Password<input id="password" type="password" required placeholder="Password" minlength="6"></label>
+          <button class="primary full" type="submit">Login</button>
+          <p id="loginMessage" class="form-message"></p>
+        </form>
+      </div>
+      <div id="dashboardView" class="hidden">
+        <span class="eyebrow">DASHBOARD</span><h2>Kelola konten</h2>
+        <p class="muted">Konten yang disimpan akan tampil di katalog publik.</p>
+        <form id="productForm">
+          <input id="productId" type="hidden">
+          <label>Nama konten<input id="title" required maxlength="90" placeholder="Contoh: Vanzz Tzyy FF MAX"></label>
+          <label>Deskripsi<textarea id="description" rows="3" maxlength="500" placeholder="Jelaskan isi konten..."></textarea></label>
+          <label>Kategori<select id="category"><option value="ffmax">FF MAX</option><option value="ff">FF Biasa</option></select></label>
+          <label>Link download / tujuan<input id="downloadUrl" type="url" required placeholder="https://..."></label>
+          <label>Gambar sampul<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <small class="muted">Format gambar: JPG, PNG, WebP. Maksimal 5 MB.</small>
+          <button class="primary full" id="saveProduct" type="submit">Simpan konten</button>
+          <button class="secondary full hidden" id="cancelEdit" type="button">Batal edit</button>
+          <p id="productMessage" class="form-message"></p>
+        </form>
+        <div class="manage-head"><b>Konten saya</b><button id="logout" class="text-btn">Keluar</button></div>
+        <div id="manageList" class="manage-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
